@@ -1,0 +1,3 @@
+# app-ads.txt for Suhrud Gaming (AdMob publisher pub-2228053026640039).
+# Served at the ROOT of the developer website listed on Google Play.
+google.com, pub-2228053026640039, DIRECT, f08c47fec0942fa0
