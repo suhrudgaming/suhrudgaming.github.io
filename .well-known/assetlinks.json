@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.suhrudgaming.aksharpat",
+      "sha256_cert_fingerprints": [
+        "22:24:15:6D:04:B1:2D:B7:96:41:A0:07:08:E9:F7:35:ED:2A:BE:AA:8D:1D:42:CD:66:68:51:35:EF:5E:6A:7C",
+        "C2:33:11:0A:FC:04:67:13:34:F1:D2:3C:2A:EF:71:B6:5F:F7:76:80:E4:60:9D:34:C2:97:A9:F5:0E:F0:A7:8A"
+      ]
+    }
+  }
+]

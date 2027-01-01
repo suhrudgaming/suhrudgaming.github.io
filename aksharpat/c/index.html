@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- Keeps the board code in the address from travelling to other sites. -->
+  <meta name="referrer" content="no-referrer">
+  <title>मित्राचा पट — अक्षरपट</title>
+  <meta property="og:title" content="अक्षरपट: मित्राचे आव्हान!">
+  <meta property="og:description" content="कमी शब्दांत मार्ग पूर्ण करून दाखवा.">
+  <meta property="og:image" content="https://suhrudgaming.github.io/aksharpat/icon.png">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .button {
+      display: block; width: 100%; margin: 14px 0; padding: 14px 16px;
+      border: 3px solid var(--border); border-radius: 16px;
+      box-shadow: 0 5px 0 var(--border);
+      background: var(--panel); color: var(--ink);
+      font: inherit; font-weight: 800; text-align: center; text-decoration: none;
+      cursor: pointer;
+    }
+    .button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--border); }
+    .primary { background: #5a3be0; color: #fff; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <div class="app">
+      <img src="../icon.png" alt="AksharPat icon">
+      <div>
+        <h1>मित्राचा पट</h1>
+        <p class="muted" style="margin:0" lang="en">A friend's AksharPat board</p>
+      </div>
+    </div>
+    <p>मित्राने तुम्हाला आव्हान दिले आहे! कमी शब्दांत मार्ग पूर्ण करा आणि जिंका.<br>
+      <span class="muted" lang="en">Your friend has challenged you. Clear the board in fewer words to win.</span></p>
+
+    <a class="button primary" id="open" hidden>खेळात उघडा · Open in the game</a>
+    <a class="button" href="https://play.google.com/store/apps/details?id=in.suhrudgaming.aksharpat">Google Play वरून घ्या · Get the game</a>
+  </div>
+
+  <div class="panel" id="help" hidden>
+    <h2 style="margin-top:0">खेळ उघडत नाही?</h2>
+    <p>लिंक कॉपी करा. मग खेळात <strong>मार्ग शोधा</strong> च्या बाणावर टॅप करा, <strong>मित्राचा पट खेळा</strong> निवडा आणि लिंक चिकटवा.<br>
+      <span class="muted" lang="en">Not opening? Copy the link. In the game, tap the arrow on Find the Path, choose “Play a friend's board” and paste it.</span></p>
+    <button class="button" id="copy" type="button">लिंक कॉपी करा · Copy link</button>
+  </div>
+
+  <footer><a href="../">AksharPat</a> · <a href="../privacy.html">Privacy Policy</a></footer>
+</main>
+<script>
+  // Only a real board code is ever passed on; anything else leaves the page as
+  // a plain "get the game" page.
+  var code = new URLSearchParams(location.search).get('b') || '';
+  if (/^[A-Za-z0-9_-]+$/.test(code)) {
+    var link = location.origin + '/aksharpat/c/?b=' + code;
+    document.getElementById('help').hidden = false;
+    if (/Android/i.test(navigator.userAgent)) {
+      var open = document.getElementById('open');
+      // Names the game's package, so it works even where Android has not
+      // verified this site. Without the game it goes to its Play page.
+      open.href = 'intent://' + link.slice('https://'.length) +
+        '#Intent;scheme=https;package=in.suhrudgaming.aksharpat;end';
+      open.hidden = false;
+    }
+    document.getElementById('copy').onclick = function () {
+      var button = this;
+      navigator.clipboard.writeText(link).then(function () {
+        button.textContent = '✓ कॉपी झाली · Copied';
+      }, function () { window.prompt('लिंक कॉपी करा · Copy link', link); });
+    };
+  }
+</script>
+</body>
+</html>
